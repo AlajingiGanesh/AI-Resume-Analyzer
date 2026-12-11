@@ -60,14 +60,22 @@ window.showUpload = function () {
 };
 
 // ================= HELPERS =================
+
 window.renderArray = function (element, arr) {
   element.innerHTML = "";
+
+  if (!Array.isArray(arr)) {
+    console.error("Expected an array, received:", arr);
+    return;
+  }
+
   arr.forEach(item => {
     const li = document.createElement("li");
     li.innerText = item;
     element.appendChild(li);
   });
 };
+
 
 window.animateScore = function (target) {
   let current = 0;
